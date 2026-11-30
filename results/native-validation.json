@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "natural_queries": 1973,
+  "budget": 3,
+  "candidate_group_match_checks": 2509300,
+  "selected_ids_sha256": "a9ab391ba5b9feb8f1114793cde7760bb93a154cc37c5254c84a297ec27ac370",
+  "native_source": {
+    "url": "https://raw.githubusercontent.com/timchen0618/RVR/6c8b2a217c253c9c0fcf09cace73e8493033b37e/inference/multi_round.py",
+    "commit": "6c8b2a217c253c9c0fcf09cace73e8493033b37e",
+    "sha256": "f3afcae2deccedccc65f9dfcfd728169bc8a6c0d4b320d5609232e5e746841de",
+    "license": "No discoverable authorrepository license; private selected-function execution only, not vendored",
+    "selected_nodes": [
+      "_normalize",
+      "SimpleTokenizer",
+      "has_answer",
+      "get_answer_groups",
+      "concatenate_top_n_golds",
+      "step3_concatenate_top_n_unique_input"
+    ],
+    "native_parity_scope": "Allnaturalqueries atM3 plusauthoredfixturesallbudgets; noGPU/providerimports"
+  },
+  "scope": "Actual pinned native selected functions in an isolated namespace; tokenizer pure-method memoization only. Every actual group/passage match checked. M=3 selection checked on all natural queries. No provider/model imports or full GPU pipeline."
+}

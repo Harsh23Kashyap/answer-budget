@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "study_sha256": "ace4b8f75b5fb1f999103d0e9f69b6b6a492913225db34131a432bb3bc2cc1c0",
+  "queries": 1973,
+  "comparison_rows": 55244,
+  "adaptations": {
+    "dev": {
+      "queries": 990,
+      "empty_groups_removed": 5,
+      "alias_mapping_routes": {
+        "exact": 12137,
+        "unique_normalized": 139,
+        "canonical_only": 541
+      }
+    },
+    "test": {
+      "queries": 983,
+      "empty_groups_removed": 6,
+      "alias_mapping_routes": {
+        "exact": 11319,
+        "unique_normalized": 139,
+        "canonical_only": 829
+      }
+    }
+  },
+  "primary": {
+    "budget": 3,
+    "deduplicated_minus_strong_oracle": {
+      "high": -0.04516613092607877,
+      "low": -0.05773462183598024,
+      "mean": -0.051342626311016396,
+      "percentile_indices": [
+        249,
+        9749
+      ],
+      "seed": 20261130,
+      "trials": 10000,
+      "unit": "query"
+    },
+    "full_coverage_difference": 0.012207527975584944,
+    "recall_difference": {
+      "high": 0.018869442729139842,
+      "low": 0.012358299903421036,
+      "mean": 0.015476767930964024,
+      "percentile_indices": [
+        249,
+        9749
+      ],
+      "seed": 20261130,
+      "trials": 10000,
+      "unit": "query"
+    },
+    "split": "test",
+    "target_met": false
+  },
+  "native_validation_passed": true,
+  "imports_producer": false,
+  "scope": "Independently reconstructs input adaptation, Unicode token matches, seven selectors, metrics and fixed bootstrap from raw released pools. Actual native selected functions checked separately. Not a downstream retrieval/LLM evaluation."
+}
