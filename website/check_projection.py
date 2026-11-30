@@ -23,3 +23,11 @@ overview=json.loads((ROOT/'dist/data/overview.json').read_text())
 assert overview['summaries']==study['summaries'] and overview['primary']==study['primary']
 assert seen==set(original)
 print('All 1,973 cases and 55,244 comparisons match the first result')
+
+for item in index:
+    selected=rows[(item['split'],item['id'])]
+    a=next(r for r in selected if r['method']=='native_answer_first' and r['budget']==3)
+    b=next(r for r in selected if r['method']=='deduplicated_answer_first' and r['budget']==3)
+    assert item['duplicates']==(a['repeated_slots']>0)
+    assert item['gain']==(b['recall']>a['recall'])
+print('All outcome-filter flags match saved three-slot rows')

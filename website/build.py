@@ -45,7 +45,9 @@ def build():
         path = f'data/cases-{start//10:03d}.json'
         write(OUT/path,chunk)
         for case in chunk:
-            index.append({k:case[k] for k in ('id','split','question')} | {'chunk':path})
+            native = next(r for r in case['rows'] if r['method']=='native_answer_first' and r['budget']==3)
+            dedup = next(r for r in case['rows'] if r['method']=='deduplicated_answer_first' and r['budget']==3)
+            index.append({k:case[k] for k in ('id','split','question')} | {'chunk':path, 'duplicates':native['repeated_slots']>0, 'gain':dedup['recall']>native['recall']})
     inputs = json.loads((ROOT/'data/input-manifest.json').read_text())
     write(OUT/'data/index.json', index)
     write(OUT/'data/overview.json', {'study_sha256':digest,'inputs':{a['split']:a['sha256'] for a in inputs['files']},'primary':study['primary'],'summaries':study['summaries'],'example':example,'example_selection':'Post-run illustration: smallest SHA-256 query ID among test cases where duplicate slots occur and deduplication improves recall. Not a representative sample.'})

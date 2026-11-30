@@ -107,6 +107,7 @@ function renderCase() {
         `<span class="group${covered.has(n) ? " covered" : ""}">${covered.has(n) ? "✓ " : ""}${n + 1}. ${escape(g[0])}</span>`,
     )
     .join("");
+  coverageMap(row.selected.slice(0, count));
   $("candidates").innerHTML = current.candidates
     .map(
       (d) =>
@@ -139,6 +140,27 @@ function renderCase() {
       ),
     );
 }
+function coverageMap(ids) {
+  const docs = ids.map((id) => current.candidates.find((d) => d.id === id));
+  const groups = current.groups.slice(0, 12),
+    height = Math.max(160, groups.length * 38 + 70, docs.length * 48 + 70);
+  let svg = `<svg viewBox="0 0 900 ${height}" role="img" aria-labelledby="map-title map-desc"><title id="map-title">Selected slots and matched answer groups</title><desc id="map-desc">Edges show automatic annotation matches for the visible slots. The first ${groups.length} of ${current.groups.length} groups are drawn; every group is listed below.</desc><text x="20" y="26" fill="var(--ink)" font-size="16">Occupied slots</text><text x="600" y="26" fill="var(--ink)" font-size="16">Answer groups (${groups.length}/${current.groups.length} drawn)</text>`;
+  docs.forEach((doc, n) =>
+    doc.covers
+      .filter((g) => g < groups.length)
+      .forEach((g) => {
+        svg += `<path d="M290 ${62 + n * 48} C420 ${62 + n * 48},460 ${60 + g * 38},590 ${60 + g * 38}" fill="none" stroke="var(--border)" stroke-width="2"/>`;
+      }),
+  );
+  docs.forEach((doc, n) => {
+    svg += `<rect x="16" y="${44 + n * 48}" width="274" height="36" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/><text x="26" y="${67 + n * 48}" fill="var(--ink)" font-size="14">${n + 1}. ${escape(doc.title.slice(0, 30))}</text>`;
+  });
+  groups.forEach((group, n) => {
+    const hit = docs.some((d) => d.covers.includes(n));
+    svg += `<circle cx="590" cy="${60 + n * 38}" r="6" fill="${hit ? "var(--accent)" : "var(--surface)"}" stroke="var(--border)" stroke-width="2"/><text x="610" y="${65 + n * 38}" fill="var(--ink)" font-size="14">${n + 1}. ${escape(group[0].slice(0, 32))}</text>`;
+  });
+  $("coverage-map").innerHTML = svg + "</svg>";
+}
 function resetBundle() {
   stop();
   manual = null;
@@ -151,7 +173,13 @@ function listCases() {
   const filtered = index.filter(
     (c) =>
       (split === "all" || c.split === split) &&
-      c.question.toLocaleLowerCase().includes(query),
+      c.question.toLocaleLowerCase().includes(query) &&
+      ($("outcome").value === "all" ||
+        ($("outcome").value === "duplicates"
+          ? c.duplicates
+          : $("outcome").value === "gain"
+            ? c.gain
+            : !c.gain)),
   );
   const pages = Math.max(1, Math.ceil(filtered.length / 6));
   page = Math.min(page, pages - 1);
@@ -303,6 +331,10 @@ async function showSource() {
 }
 
 function bindControls() {
+  $("outcome").onchange = () => {
+    page = 0;
+    listCases();
+  };
   $("inspect").onclick = () => {
     $("workspace").open = true;
     $("desk-heading").focus();

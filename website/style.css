@@ -537,3 +537,9 @@ nav {
   min-width: calc(900px * var(--font-scale));
   max-width: none;
 }
+
+#coverage-map svg {
+  width: calc(900px * var(--font-scale));
+  min-width: calc(900px * var(--font-scale));
+  height: auto;
+}

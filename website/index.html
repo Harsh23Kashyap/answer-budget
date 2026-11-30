@@ -101,6 +101,16 @@
                 </select></label
               >
             </div>
+            <label
+              >Three-slot outcome filter<select id="outcome">
+                <option value="all">All saved questions</option>
+                <option value="duplicates">
+                  Original bundle repeats a passage
+                </option>
+                <option value="gain">Deduplication improves recall</option>
+                <option value="no-gain">No deduplication gain</option>
+              </select></label
+            >
             <div id="case-list"></div>
             <div class="pager">
               <button id="previous">Previous questions</button
@@ -160,8 +170,16 @@
               <div id="slots" class="slots"></div>
               <p id="case-metrics"></p>
               <div
+                id="coverage-map"
+                class="table-wrap"
+                tabindex="0"
+                role="region"
+                aria-label="Passage to answer-group map"
+              ></div>
+              <div
                 id="groups"
                 class="answer-groups"
+                role="group"
                 aria-label="Answer groups"
               ></div>
               <details>
