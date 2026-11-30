@@ -12,4 +12,4 @@ The browser inspector compares saved bundles, explains duplicate slots, exposes 
 
 Automatic alias matching can miss semantic support or count ambiguous mentions. Passage budgets are not token budgets. The three annotation-free diversity controls do not beat publisher rank here. Gold-label policies require the answer annotations. The interface's opening case is a post-run illustration selected among duplicate-slot cases with a deduplication gain; cohort results always include all 983 test questions.
 
-Frontend build and projection checks pass. Browser accessibility, interaction, performance and publication checks are still in progress; this document does not certify them.
+The inspector, manifest consumer and full data projection are implemented. Native browser checks cover policy comparison, search, manual limits, error recovery, editing restoration and enlarged layouts. Dated laboratory measurements and delivery receipts remain separate from the scientific result; see QUALITY.md. These checks do not certify accessibility or establish human usefulness.

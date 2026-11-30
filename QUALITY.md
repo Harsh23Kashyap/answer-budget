@@ -37,3 +37,9 @@ There is no field data. This is one laboratory report, not a human-use or access
 ## Remaining limits
 
 No spoken screen-reader session, actual operating-system reduced-motion emulation or human usefulness study has been completed. Automated contrast incompletes require further manual judgment despite passing declared palette pairs. Screenshots and native accessibility-tree observations are private QA artifacts, not part of the scientific cohort. No browser solver or new model evaluation runs in this page.
+
+## Final interface revision measurement
+
+After the repeated-publisher-row selection repair, revision `8812d8cea34a5155e6530401e90a2bc06191514f` passed CI/Pages46401049432. All214 actual Pages artifact files matched the fixed local build and hosted bytes, including all198 lazy case chunks and the custom404. The first report for this revision is [bma0mgd18td2slnmfexsy2](https://pagespeed.web.dev/analysis/https-harsh23kashyap-github-io-answer-budget/bma0mgd18td2slnmfexsy2):100 in all four standard categories on both devices; mobile FCP/LCP905ms, TBT0, CLS0; desktop242ms, TBT0, CLS0. No field data. The intermediate layout-repair report remains retained separately (99mobile/100desktop, CLS0both). These are dated measurements, not a promise of identical future laboratory scores.
+
+The repeated-row repair preserves all publisher positions but provides one manual control per passage ID. An exhaustive content-identity check found33 repeated-ID pairs across29questions; their titles, text hashes, matched groups and token counts agree. It changes no scientific selection, count or result. Native inspection of an affected case and final enlarged phone/tablet audits pass with zero detected violations and no page-level overflow; contrast incompletes remain.
