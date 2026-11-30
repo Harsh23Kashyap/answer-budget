@@ -1,10 +1,358 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="An evidence-bound document budget inspector: 1,973 QAMPARI questions, seven saved packing policies and a local context exporter."><title>Answer Budget — a passage packing study</title><link rel="stylesheet" href="fonts/chivo/font-face.css"><link rel="stylesheet" href="fonts/newsreader/font-face.css"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
-<body><div id="ui-content"><a class="skip" href="#main">Skip to study</a><header><a class="wordmark" href="./">Answer Budget <span>↗</span></a><nav aria-label="Utilities"><button id="theme">Change theme</button><button id="text-size">Larger text</button><button id="edit-open">Edit page</button><button id="source-open">View source</button></nav></header>
-<main id="main"><section class="opening" aria-labelledby="title"><div><p class="eyebrow">A context-packing experiment</p><h1 id="title">Which answers fit in three slots?</h1><p class="lead">A repeated passage can spend two document slots while adding no new answer. What happens when we keep going instead?</p><p>Across 983 held-out questions, deduplicating the answer-first bundle added <strong>1.55 percentage points</strong> of answer-group recall. It missed our 2-point target. A stronger coverage oracle did better.</p><button class="primary" id="inspect">Inspect this question <span aria-hidden="true">↘</span></button><p class="small">Gold-label audit · fixed top-100 pools · no model inference</p></div><figure class="hero-tray"><p class="eyebrow">One saved case, not an average</p><div id="hero-slots" aria-live="polite">Loading the saved example…</div><figcaption>Three slots. Repeated IDs consume space. Matched groups are measured against the released answer annotations.</figcaption></figure></section>
-<section class="finding" aria-label="Primary finding"><div><strong>+1.55 pp</strong><span>deduplicated − answer-first</span></div><div><strong>+1.24 to +1.89 pp</strong><span>paired 95% bootstrap interval</span></div><div><strong>−5.13 pp</strong><span>deduplicated − strong oracle</span></div></section><p class="scope">This tests one context-packing subproblem inspired by RVR. It does not reproduce the trained retriever, verifier or full multi-round pipeline.</p>
-<p id="load-status" role="status">Loading checked evidence…</p><button id="retry" hidden>Retry evidence loading</button>
-<details id="workspace"><summary><span>01 / Compare document bundles</span><span class="summary-note">A working selection &amp; export desk</span></summary><section class="desk" aria-labelledby="desk-heading"><h2 id="desk-heading" tabindex="-1">Inspect a saved question</h2><div class="filters"><label>Question search<input id="search" type="search" placeholder="Search all 1,973 saved questions"></label><label>Split<select id="split"><option value="test">Held-out test · 983</option><option value="dev">Development · 990</option><option value="all">Both cohorts</option></select></label></div><div id="case-list"></div><div class="pager"><button id="previous">Previous questions</button><span id="page-count"></span><button id="next">Next questions</button></div><article id="case-panel" aria-busy="false"><p id="case-meta" class="eyebrow"></p><h3 id="question"></h3><div class="filters"><label>Saved policy<select id="method"><optgroup label="Gold-label audit modes"><option value="native_answer_first">Original answer-first</option><option value="deduplicated_answer_first">Deduplicated continuation</option><option value="marginal_coverage_oracle">Strong marginal-coverage oracle</option><option value="oracle_rank">Positive passages by rank</option></optgroup><optgroup label="No gold labels used for selection"><option value="rank_first">Publisher rank</option><option value="title_diverse">Distinct titles</option><option value="lexical_mmr">Lexical MMR</option></optgroup></select></label><fieldset><legend>Document budget</legend><div id="budgets"><button data-budget="1">1</button><button data-budget="3" aria-pressed="true">3</button><button data-budget="6">6</button><button data-budget="12">12</button></div></fieldset></div><p id="access-note" class="notice"></p><div class="playback"><button id="play">Play saved steps</button><button id="reset">Reset steps</button><label>Visible slots<input id="step" type="range" min="0" max="3" value="3"></label><span id="step-label"></span></div><div id="slots" class="slots"></div><p id="case-metrics"></p><div id="groups" class="answer-groups" aria-label="Answer groups"></div><details><summary>Passage table and manual preview</summary><p>Manual choices are an annotation-assisted inspection, excluded from every reported total. Select up to the current budget.</p><button id="manual-reset">Restore saved policy</button><div class="table-wrap" tabindex="0" role="region" aria-label="Candidate passage table"><table><thead><tr><th>Select</th><th>Publisher rank / passage</th><th>Matched groups</th><th>Tokens</th></tr></thead><tbody id="candidates"></tbody></table></div></details><div class="export"><button class="primary" id="export">Download context manifest</button><p>The manifest contains passage IDs, study/input hashes and the gold-access declaration. The local CLI builds a real RVR-format input from your pinned cache; no downstream retrieval runs here.</p><code>python scripts/export_context.py selection.json --out retriever-context.json</code></div></article></section></details>
-<details id="results"><summary><span>02 / See all measured results</span><span class="summary-note">Seven policies · four budgets</span></summary><section><h2>Coverage at each budget</h2><p>Mean answer-group recall on all 983 held-out questions. Gold-access policies are upper-bound diagnostics, not deployable selectors without those annotations.</p><div id="chart" class="table-wrap" tabindex="0" role="region" aria-label="Recall chart"></div><div class="table-wrap" tabindex="0" role="region" aria-label="All test results"><table><thead><tr><th>Policy</th><th>Budget</th><th>Recall</th><th>All groups covered</th><th>Repeated slots</th></tr></thead><tbody id="result-rows"></tbody></table></div></section></details>
-<details id="evidence"><summary><span>03 / Inspect the evidence</span><span class="summary-note">Sources, reproduction &amp; limits</span></summary><section><h2>What was actually run</h2><p>1,973 released questions: 990 development and 983 test. The first 100 BM25 candidates per question were fixed. Seven packing policies ran at budgets 1, 3, 6 and 12: 55,244 saved comparisons. A separate validator reconstructed selection, matching, metrics and intervals. A fresh execution reproduced all scientific records.</p><p>We also ran the pinned author implementation’s pure selection helpers on all 1,973 questions and checked 2,509,300 candidate-group matches. We did not train a model or run the full RVR pipeline.</p><h3>Boundaries that matter</h3><ul><li>The primary improvement threshold was 2 percentage points. The measured 1.55-point gain did not meet it.</li><li>Deduplication trails the stronger greedy coverage oracle. The three non-oracle diversity controls do not improve over publisher rank here.</li><li>Alias matching is an automatic proxy for answer support, not a semantic evidence judgment. Eleven wholly empty answer groups were removed before scoring; all questions remained.</li><li>Passage count is not a token budget. The saved token counts are reported separately. No downstream QA accuracy, latency gain or new retrieval benefit was measured.</li><li>The opening example was selected after the run from cases with duplicate slots and a deduplication gain. It illustrates the mechanism, not cohort prevalence.</li></ul><h3>Sources and local use</h3><p><a href="https://arxiv.org/abs/2602.18425">RVR paper</a> · <a href="https://github.com/timchen0618/RVR/tree/6c8b2a217c253c9c0fcf09cace73e8493033b37e">Pinned author code</a> · <a href="https://samsam3232.github.io/qampari/">QAMPARI</a></p><p>QAMPARI annotations are released under CC0. Passage text remains in the local source cache; this interface publishes IDs, titles and derived coverage rather than the passage corpus. Author code has no repository license at the pinned revision and is not bundled here.</p><p>Fetch the pinned inputs, then run the study, independent validator and reproduction script using the repository instructions. Context manifests are checked against the first validated result and the exact released pool before text is exported locally.</p><p id="identity" class="hash"></p></section></details>
-<dialog id="source-dialog" aria-labelledby="source-title"><h2 id="source-title">Page source</h2><p>Read the local HTML and application code. Research results remain in the checked data files.</p><label>File<select id="source-file"><option value="index.html">HTML</option><option value="app.js">Application JavaScript</option><option value="style.css">Styles</option></select></label><pre id="source-code" tabindex="0"></pre><button id="source-close">Close source</button></dialog><footer><p>Built by Harsh Kashyap · a small, reproducible context-selection study</p><p><a href="https://github.com/Harsh23Kashyap/answer-budget">Code &amp; retained results</a> · <a href="mailto:harsh.kashyap2001@gmail.com">Contact</a></p></footer></main></div><!--EDITOR--></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="An evidence-bound document budget inspector: 1,973 QAMPARI questions, seven saved packing policies and a local context exporter."
+    />
+    <title>Answer Budget — a passage packing study</title>
+    <link rel="stylesheet" href="fonts/chivo/font-face.css" />
+    <link rel="stylesheet" href="fonts/newsreader/font-face.css" />
+    <link rel="stylesheet" href="style.css" />
+    <style id="ui-page-styles"></style>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div id="ui-content">
+      <a class="skip" href="#main">Skip to study</a>
+      <header>
+        <a class="wordmark" href="./">Answer Budget <span>↗</span></a>
+        <nav aria-label="Utilities">
+          <button id="theme">Change theme</button
+          ><button id="text-size">Larger text</button
+          ><button id="edit-open">Edit page</button
+          ><button id="source-open">View source</button>
+        </nav>
+      </header>
+      <main id="main">
+        <section class="opening" aria-labelledby="title">
+          <div>
+            <p class="eyebrow">A context-packing experiment</p>
+            <h1 id="title">Which answers fit in three slots?</h1>
+            <p class="lead">
+              A repeated passage can spend two document slots while adding no
+              new answer. What happens when we keep going instead?
+            </p>
+            <p>
+              Across 983 held-out questions, deduplicating the answer-first
+              bundle added <strong>1.55 percentage points</strong> of
+              answer-group recall. It missed our 2-point target. A stronger
+              coverage oracle did better.
+            </p>
+            <button class="primary" id="inspect">
+              Inspect this question <span aria-hidden="true">↘</span>
+            </button>
+            <p class="small">
+              Gold-label audit · fixed top-100 pools · no model inference
+            </p>
+          </div>
+          <figure class="hero-tray">
+            <p class="eyebrow">One saved case, not an average</p>
+            <div id="hero-slots" aria-live="polite">
+              Loading the saved example…
+            </div>
+            <figcaption>
+              Three slots. Repeated IDs consume space. Matched groups are
+              measured against the released answer annotations.
+            </figcaption>
+          </figure>
+        </section>
+        <section class="finding" aria-label="Primary finding">
+          <div>
+            <strong>+1.55 pp</strong><span>deduplicated − answer-first</span>
+          </div>
+          <div>
+            <strong>+1.24 to +1.89 pp</strong
+            ><span>paired 95% bootstrap interval</span>
+          </div>
+          <div>
+            <strong>−5.13 pp</strong><span>deduplicated − strong oracle</span>
+          </div>
+        </section>
+        <p class="scope">
+          This tests one context-packing subproblem inspired by RVR. It does not
+          reproduce the trained retriever, verifier or full multi-round
+          pipeline.
+        </p>
+        <p id="load-status" role="status">Loading checked evidence…</p>
+        <button id="retry" hidden>Retry evidence loading</button>
+        <details id="workspace">
+          <summary>
+            <span>01 / Compare document bundles</span
+            ><span class="summary-note"
+              >A working selection &amp; export desk</span
+            >
+          </summary>
+          <section class="desk" aria-labelledby="desk-heading">
+            <h2 id="desk-heading" tabindex="-1">Inspect a saved question</h2>
+            <div class="filters">
+              <label
+                >Question search<input
+                  id="search"
+                  type="search"
+                  placeholder="Search all 1,973 saved questions" /></label
+              ><label
+                >Split<select id="split">
+                  <option value="test">Held-out test · 983</option>
+                  <option value="dev">Development · 990</option>
+                  <option value="all">Both cohorts</option>
+                </select></label
+              >
+            </div>
+            <div id="case-list"></div>
+            <div class="pager">
+              <button id="previous">Previous questions</button
+              ><span id="page-count"></span
+              ><button id="next">Next questions</button>
+            </div>
+            <article id="case-panel" aria-busy="false">
+              <p id="case-meta" class="eyebrow"></p>
+              <h3 id="question"></h3>
+              <div class="filters">
+                <label
+                  >Saved policy<select id="method">
+                    <optgroup label="Gold-label audit modes">
+                      <option value="native_answer_first">
+                        Original answer-first
+                      </option>
+                      <option value="deduplicated_answer_first">
+                        Deduplicated continuation
+                      </option>
+                      <option value="marginal_coverage_oracle">
+                        Strong marginal-coverage oracle
+                      </option>
+                      <option value="oracle_rank">
+                        Positive passages by rank
+                      </option>
+                    </optgroup>
+                    <optgroup label="No gold labels used for selection">
+                      <option value="rank_first">Publisher rank</option>
+                      <option value="title_diverse">Distinct titles</option>
+                      <option value="lexical_mmr">Lexical MMR</option>
+                    </optgroup>
+                  </select></label
+                >
+                <fieldset>
+                  <legend>Document budget</legend>
+                  <div id="budgets">
+                    <button data-budget="1">1</button
+                    ><button data-budget="3" aria-pressed="true">3</button
+                    ><button data-budget="6">6</button
+                    ><button data-budget="12">12</button>
+                  </div>
+                </fieldset>
+              </div>
+              <p id="access-note" class="notice"></p>
+              <div class="playback">
+                <button id="play">Play saved steps</button
+                ><button id="reset">Reset steps</button
+                ><label
+                  >Visible slots<input
+                    id="step"
+                    type="range"
+                    min="0"
+                    max="3"
+                    value="3" /></label
+                ><span id="step-label"></span>
+              </div>
+              <div id="slots" class="slots"></div>
+              <p id="case-metrics"></p>
+              <div
+                id="groups"
+                class="answer-groups"
+                aria-label="Answer groups"
+              ></div>
+              <details>
+                <summary>Passage table and manual preview</summary>
+                <p>
+                  Manual choices are an annotation-assisted inspection, excluded
+                  from every reported total. Select up to the current budget.
+                </p>
+                <button id="manual-reset">Restore saved policy</button>
+                <div
+                  class="table-wrap"
+                  tabindex="0"
+                  role="region"
+                  aria-label="Candidate passage table"
+                >
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Select</th>
+                        <th>Publisher rank / passage</th>
+                        <th>Matched groups</th>
+                        <th>Tokens</th>
+                      </tr>
+                    </thead>
+                    <tbody id="candidates"></tbody>
+                  </table>
+                </div>
+              </details>
+              <div class="export">
+                <button class="primary" id="export">
+                  Download context manifest
+                </button>
+                <p>
+                  The manifest contains passage IDs, study/input hashes and the
+                  gold-access declaration. The local CLI builds a real
+                  RVR-format input from your pinned cache; no downstream
+                  retrieval runs here.
+                </p>
+                <code
+                  >python scripts/export_context.py selection.json --out
+                  retriever-context.json</code
+                >
+              </div>
+            </article>
+          </section>
+        </details>
+        <details id="results">
+          <summary>
+            <span>02 / See all measured results</span
+            ><span class="summary-note">Seven policies · four budgets</span>
+          </summary>
+          <section>
+            <h2>Coverage at each budget</h2>
+            <p>
+              Mean answer-group recall on all 983 held-out questions.
+              Gold-access policies are upper-bound diagnostics, not deployable
+              selectors without those annotations.
+            </p>
+            <div
+              id="chart"
+              class="table-wrap"
+              tabindex="0"
+              role="region"
+              aria-label="Recall chart"
+            ></div>
+            <div
+              class="table-wrap"
+              tabindex="0"
+              role="region"
+              aria-label="All test results"
+            >
+              <table>
+                <thead>
+                  <tr>
+                    <th>Policy</th>
+                    <th>Budget</th>
+                    <th>Recall</th>
+                    <th>All groups covered</th>
+                    <th>Repeated slots</th>
+                  </tr>
+                </thead>
+                <tbody id="result-rows"></tbody>
+              </table>
+            </div>
+          </section>
+        </details>
+        <details id="evidence">
+          <summary>
+            <span>03 / Inspect the evidence</span
+            ><span class="summary-note"
+              >Sources, reproduction &amp; limits</span
+            >
+          </summary>
+          <section>
+            <h2>What was actually run</h2>
+            <p>
+              1,973 released questions: 990 development and 983 test. The first
+              100 BM25 candidates per question were fixed. Seven packing
+              policies ran at budgets 1, 3, 6 and 12: 55,244 saved comparisons.
+              A separate validator reconstructed selection, matching, metrics
+              and intervals. A fresh execution reproduced all scientific
+              records.
+            </p>
+            <p>
+              We also ran the pinned author implementation’s pure selection
+              helpers on all 1,973 questions and checked 2,509,300
+              candidate-group matches. We did not train a model or run the full
+              RVR pipeline.
+            </p>
+            <h3>Boundaries that matter</h3>
+            <ul>
+              <li>
+                The primary improvement threshold was 2 percentage points. The
+                measured 1.55-point gain did not meet it.
+              </li>
+              <li>
+                Deduplication trails the stronger greedy coverage oracle. The
+                three non-oracle diversity controls do not improve over
+                publisher rank here.
+              </li>
+              <li>
+                Alias matching is an automatic proxy for answer support, not a
+                semantic evidence judgment. Eleven wholly empty answer groups
+                were removed before scoring; all questions remained.
+              </li>
+              <li>
+                Passage count is not a token budget. The saved token counts are
+                reported separately. No downstream QA accuracy, latency gain or
+                new retrieval benefit was measured.
+              </li>
+              <li>
+                The opening example was selected after the run from cases with
+                duplicate slots and a deduplication gain. It illustrates the
+                mechanism, not cohort prevalence.
+              </li>
+            </ul>
+            <h3>Sources and local use</h3>
+            <p>
+              <a href="https://arxiv.org/abs/2602.18425">RVR paper</a> ·
+              <a
+                href="https://github.com/timchen0618/RVR/tree/6c8b2a217c253c9c0fcf09cace73e8493033b37e"
+                >Pinned author code</a
+              >
+              · <a href="https://samsam3232.github.io/qampari/">QAMPARI</a>
+            </p>
+            <p>
+              QAMPARI annotations are released under CC0. Passage text remains
+              in the local source cache; this interface publishes IDs, titles
+              and derived coverage rather than the passage corpus. Author code
+              has no repository license at the pinned revision and is not
+              bundled here.
+            </p>
+            <p>
+              Fetch the pinned inputs, then run the study, independent validator
+              and reproduction script using the repository instructions. Context
+              manifests are checked against the first validated result and the
+              exact released pool before text is exported locally.
+            </p>
+            <p id="identity" class="hash"></p>
+          </section>
+        </details>
+        <dialog id="source-dialog" aria-labelledby="source-title">
+          <h2 id="source-title">Page source</h2>
+          <p>
+            Read the local HTML and application code. Research results remain in
+            the checked data files.
+          </p>
+          <label
+            >File<select id="source-file">
+              <option value="index.html">HTML</option>
+              <option value="app.js">Application JavaScript</option>
+              <option value="style.css">Styles</option>
+            </select></label
+          >
+          <pre id="source-code" tabindex="0"></pre>
+          <button id="source-close">Close source</button>
+        </dialog>
+        <footer>
+          <p>
+            Built by Harsh Kashyap · a small, reproducible context-selection
+            study
+          </p>
+          <p>
+            <a href="https://github.com/Harsh23Kashyap/answer-budget"
+              >Code &amp; retained results</a
+            >
+            · <a href="mailto:harsh.kashyap2001@gmail.com">Contact</a>
+          </p>
+        </footer>
+      </main>
+    </div>
+    <!--EDITOR-->
+  </body>
+</html>
