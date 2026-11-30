@@ -543,3 +543,7 @@ nav {
   min-width: calc(900px * var(--font-scale));
   height: auto;
 }
+
+.hero-tray {
+  align-self: start;
+}

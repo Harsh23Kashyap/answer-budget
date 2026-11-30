@@ -31,3 +31,15 @@ for item in index:
     assert item['duplicates']==(a['repeated_slots']>0)
     assert item['gain']==(b['recall']>a['recall'])
 print('All outcome-filter flags match saved three-slot rows')
+
+from html.parser import HTMLParser
+class Opening(HTMLParser):
+    def __init__(self):
+        super().__init__();self.ids=[]
+    def handle_starttag(self,tag,attributes):
+        attributes=dict(attributes)
+        if 'data-passage-id' in attributes:self.ids.append(attributes['data-passage-id'])
+opening=Opening();opening.feed((ROOT/'dist/index.html').read_text())
+expected=next(r for r in overview['example']['rows'] if r['method']=='native_answer_first' and r['budget']==3)
+assert opening.ids==expected['selected']
+print('Initial HTML passage slots match the declared saved example')

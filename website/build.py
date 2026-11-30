@@ -1,5 +1,6 @@
 """Publish small case chunks without redistributing passage text."""
 import gzip
+import html
 import hashlib
 import json
 import shutil
@@ -35,6 +36,14 @@ def build():
         if (ROOT/'website'/name).exists():
             shutil.copy2(ROOT/'website'/name, OUT/name)
     page = (OUT/'index.html').read_text().replace('<!--EDITOR-->', (ROOT/'website/editor.html').read_text())
+    row = next(r for r in example['rows'] if r['method']=='native_answer_first' and r['budget']==3)
+    seen, slots = set(), []
+    for n,identifier in enumerate(row['selected']):
+        doc = next(d for d in example['candidates'] if d['id']==identifier)
+        duplicate = identifier in seen
+        seen.add(identifier)
+        slots.append(f'<div class="slot{ " duplicate" if duplicate else ""}" data-passage-id="{html.escape(identifier,quote=True)}"><span class="small">Slot {n+1} · {"repeated passage · " if duplicate else ""}rank {doc["rank"]+1}</span><p>{html.escape(doc["title"])}</p><span class="small">{len(doc["covers"])} matched groups · {doc["token_count"]} passage-text tokens</span></div>')
+    page = page.replace('Loading the saved example…', ''.join(slots))
     (OUT/'index.html').write_text(page)
     (OUT/'404.html').write_text((ROOT/'website/404.html').read_text())
     (OUT/'.nojekyll').touch()
