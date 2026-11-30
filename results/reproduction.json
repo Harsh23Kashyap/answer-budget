@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "queries": 1973,
+  "comparison_rows": 55244,
+  "first_result_preserved": true,
+  "first_sha256": "ace4b8f75b5fb1f999103d0e9f69b6b6a492913225db34131a432bb3bc2cc1c0",
+  "fresh_sha256": "765cb0dae8cf7502aaaece54eb6f6197a1ef50a267b666c43cd823c5f11dee42",
+  "excluded_fields": [
+    "recorded",
+    "seconds"
+  ],
+  "scope": "Fresh actual execution of all context-packing policies and fixed bootstrap; all scientific records match the independently validated first run. Does not rerun source retrieval, model generation or a GPU pipeline."
+}

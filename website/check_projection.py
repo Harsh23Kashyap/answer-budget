@@ -1,0 +1,25 @@
+"""Check every browser case against the retained first scientific result."""
+import gzip
+import json
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+study=json.loads(gzip.decompress((ROOT/'results/study.json.gz').read_bytes()))
+index=json.loads((ROOT/'dist/data/index.json').read_text())
+assert len(index)==len(study['cases'])==1973
+original={(c['split'],c['id']):c for c in study['cases']}
+rows={}
+for r in study['rows']:
+    rows.setdefault((r['split'],r['id']),[]).append(r)
+seen=set()
+for file in sorted({i['chunk'] for i in index}):
+    for c in json.loads((ROOT/'dist'/file).read_text()):
+        key=(c['split'],c['id'])
+        assert key not in seen
+        seen.add(key)
+        assert c['rows']==rows[key]
+        for field in ('id','split','question','groups','candidates','pool_covered'):
+            assert c[field]==original[key][field],(key,field)
+overview=json.loads((ROOT/'dist/data/overview.json').read_text())
+assert overview['summaries']==study['summaries'] and overview['primary']==study['primary']
+assert seen==set(original)
+print('All 1,973 cases and 55,244 comparisons match the first result')
