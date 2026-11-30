@@ -111,7 +111,7 @@ function renderCase() {
   $("candidates").innerHTML = current.candidates
     .map(
       (d) =>
-        `<tr><td><input type="checkbox" data-doc="${escape(d.id)}" aria-label="Select ${escape(d.title)} passage ${escape(d.id)}" ${manual?.includes(d.id) ? "checked" : ""}></td><td>${d.rank + 1}. <a href="https://en.wikipedia.org/wiki/${encodeURIComponent(d.title.replaceAll(" ", "_"))}" target="_blank" rel="noopener">${escape(d.title)}</a><br>${escape(d.id)}</td><td>${d.covers.map((n) => n + 1).join(", ") || "None"}</td><td>${d.token_count}</td></tr>`,
+        `<tr><td>${candidateSelection(d)}</td><td>${d.rank + 1}. <a href="https://en.wikipedia.org/wiki/${encodeURIComponent(d.title.replaceAll(" ", "_"))}" target="_blank" rel="noopener">${escape(d.title)}</a><br>${escape(d.id)}</td><td>${d.covers.map((n) => n + 1).join(", ") || "None"}</td><td>${d.token_count}</td></tr>`,
     )
     .join("");
   document.querySelectorAll("[data-doc]").forEach((input) =>
@@ -139,6 +139,11 @@ function renderCase() {
         String(Number(b.dataset.budget) === budget),
       ),
     );
+}
+function candidateSelection(doc) {
+  const first = current.candidates.find((d) => d.id === doc.id);
+  if (first !== doc) return `Same passage as rank ${first.rank + 1}`;
+  return `<input type="checkbox" data-doc="${escape(doc.id)}" aria-label="Select ${escape(doc.title)} passage ${escape(doc.id)}" ${manual?.includes(doc.id) ? "checked" : ""}>`;
 }
 function coverageMap(ids) {
   const docs = ids.map((id) => current.candidates.find((d) => d.id === id));

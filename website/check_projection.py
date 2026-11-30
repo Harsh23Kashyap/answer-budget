@@ -43,3 +43,14 @@ opening=Opening();opening.feed((ROOT/'dist/index.html').read_text())
 expected=next(r for r in overview['example']['rows'] if r['method']=='native_answer_first' and r['budget']==3)
 assert opening.ids==expected['selected']
 print('Initial HTML passage slots match the declared saved example')
+
+repeated_groups=0
+for c in study['cases']:
+    by_id={}
+    for d in c['candidates']:
+        if d['id'] in by_id:
+            previous=by_id[d['id']]
+            assert all(d[k]==previous[k] for k in ['title','text_sha256','covers','token_count'])
+            repeated_groups+=1
+        else:by_id[d['id']]=d
+print(f'Passage IDs resolve to identical content across {repeated_groups} repeated publisher positions')
