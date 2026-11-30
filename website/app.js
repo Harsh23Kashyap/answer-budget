@@ -79,7 +79,8 @@ async function loadCase(item) {
     current=found; manual=null; $('step').value=budget;
     $('case-panel').hidden=false; $('case-panel').setAttribute('aria-busy','false');
     $('retry').hidden=true; status('Saved evidence loaded. No model or retrieval runs in this page.');
-    history.replaceState(null,'',`#case=${encodeURIComponent(item.split+'/'+item.id)}`); renderCase(); listCases();
+    if (location.protocol !== 'about:') history.replaceState(null,'',`#case=${encodeURIComponent(item.split+'/'+item.id)}`);
+    renderCase(); listCases();
   } catch(error) {
     if(version!==request)return;
     status('This saved evidence could not load. Retry the request.'); $('retry').hidden=false;
@@ -116,6 +117,17 @@ async function start() {
     await loadCase(item);
   } catch(error) { status('This saved evidence could not load. Retry the request.');$('retry').hidden=false;$('retry').onclick=start; }
 }
+
+async function showSource() {
+  $('source-code').textContent='Loading source…';
+  try {
+    const response=await fetch($('source-file').value);
+    if(!response.ok)throw new Error('Source unavailable');
+    $('source-code').textContent=await response.text();
+  } catch { $('source-code').textContent='Source could not load. Choose the file again to retry.'; }
+}
+
+function bindControls() {
 $('inspect').onclick=()=>{$('workspace').open=true;$('desk-heading').focus();$('workspace').scrollIntoView({block:'start'});};
 $('search').oninput=()=>{page=0;listCases();};$('split').onchange=()=>{page=0;listCases();};
 $('previous').onclick=()=>{page--;listCases();};$('next').onclick=()=>{page++;listCases();};
@@ -138,19 +150,16 @@ $('export').onclick=()=>{
   const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)+'\n'],{type:'application/json'})), link=document.createElement('a');
   link.href=url;link.download='selection.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status('Context manifest downloaded. Build passage text locally with the checked CLI.');
 };
-let scale=1;
-$('text-size').onclick=()=>{scale=scale===1?1.5:scale===1.5?2:1;document.documentElement.style.setProperty('--font-scale',scale);$('text-size').textContent=`Text ${Math.round(scale*100)}%`;};
-$('theme').onclick=()=>{document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';};
-start();
 
-async function showSource() {
-  $('source-code').textContent='Loading source…';
-  try {
-    const response=await fetch($('source-file').value);
-    if(!response.ok)throw new Error('Source unavailable');
-    $('source-code').textContent=await response.text();
-  } catch { $('source-code').textContent='Source could not load. Choose the file again to retry.'; }
-}
+$('text-size').onclick=()=>{const value=Number(getComputedStyle(document.documentElement).getPropertyValue('--font-scale'));adjSize(value>=2.5?1-value:.5);};
+$('theme').onclick=()=>{document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';};
+
+$('edit-open').onclick=()=>{stop();openEditor();};
 $('source-open').onclick=()=>{stop();$('source-dialog').showModal();showSource();};
 $('source-file').onchange=showSource;
 $('source-close').onclick=()=>$('source-dialog').close();
+
+}
+bindControls();
+document.addEventListener("ui-content-restored",()=>{stop();bindControls();if(overview){chart();listCases();renderCase();}});
+start();

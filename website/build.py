@@ -31,9 +31,13 @@ def build():
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
-    for name in ('index.html','style.css','app.js','editor.html'):
+    for name in ('index.html','style.css','app.js'):
         if (ROOT/'website'/name).exists():
             shutil.copy2(ROOT/'website'/name, OUT/name)
+    page = (OUT/'index.html').read_text().replace('<!--EDITOR-->', (ROOT/'website/editor.html').read_text())
+    (OUT/'index.html').write_text(page)
+    (OUT/'404.html').write_text((ROOT/'website/404.html').read_text())
+    (OUT/'.nojekyll').touch()
     shutil.copytree(ROOT/'website/fonts', OUT/'fonts')
     index = []
     for start in range(0,len(cases),10):
