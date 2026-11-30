@@ -27,6 +27,7 @@ jobs:
           python scripts/fetch_inputs.py
           python -m unittest discover -s tests -v
           python scripts/check_preserved.py
+          mkdir -p analysis
           python validate.py
       - name: Build and verify every browser record
         run: |
