@@ -1,0 +1,35 @@
+{
+  "schema": "answer-budget-inputs-v1",
+  "files": [
+    {
+      "split": "dev",
+      "url": "https://aggreg-qa.s3.amazonaws.com/qampari_with_contexts.zip",
+      "etag": "\"f8a09c986ada9c6a8d4454384263fb15-536\"",
+      "nested_member": "qampari_preds/qampari_fid_bm25.zip",
+      "file": "qampari_v2/qampari_fid_format/full_dev_data.jsonl.gz",
+      "bytes": 48666915,
+      "sha256": "b84c1a039d0720042c9420699cdf4427f1d62dfdb7c6cf0a981079036cdcd991",
+      "zip_crc32_verified": 1788719598,
+      "transferred_bytes": 48675465
+    },
+    {
+      "split": "test",
+      "url": "https://aggreg-qa.s3.amazonaws.com/qampari_with_contexts.zip",
+      "etag": "\"f8a09c986ada9c6a8d4454384263fb15-536\"",
+      "nested_member": "qampari_preds/qampari_fid_bm25.zip",
+      "file": "qampari_v2/qampari_fid_format/full_test_data.jsonl.gz",
+      "bytes": 48277467,
+      "sha256": "353f27d231f41474a1340df6c3ec972e677c5e97651f7e85e9feb8640c1bc9f3",
+      "zip_crc32_verified": 4242752371,
+      "transferred_bytes": 48285916
+    }
+  ],
+  "source": "Original QAMPARI official BM25 release; no RVR learned outputs or gold-injected contexts",
+  "pool_size": 100,
+  "splits": {
+    "dev": 990,
+    "test": 983
+  },
+  "publisher_zip_crc_verified": true,
+  "preflight": "All released member rows retained; these members contain990/983ratherthan1000/1000. Five/six whollyemptyanswergroups removed with provenance; no query removed."
+}

@@ -1,0 +1,15 @@
+{
+  "url": "https://raw.githubusercontent.com/timchen0618/RVR/6c8b2a217c253c9c0fcf09cace73e8493033b37e/inference/multi_round.py",
+  "commit": "6c8b2a217c253c9c0fcf09cace73e8493033b37e",
+  "sha256": "f3afcae2deccedccc65f9dfcfd728169bc8a6c0d4b320d5609232e5e746841de",
+  "license": "No discoverable authorrepository license; private selected-function execution only, not vendored",
+  "selected_nodes": [
+    "_normalize",
+    "SimpleTokenizer",
+    "has_answer",
+    "get_answer_groups",
+    "concatenate_top_n_golds",
+    "step3_concatenate_top_n_unique_input"
+  ],
+  "native_parity_scope": "Allnaturalqueries atM3 plusauthoredfixturesallbudgets; noGPU/providerimports"
+}

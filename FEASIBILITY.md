@@ -25,3 +25,7 @@ This tests a context-selection subproblem inspired by RVR. It does not measure d
 An answer-coverage workbench should show a fixed passage budget as occupied slots, reveal which answer groups each selection covers, and expose repeated slots and remaining gaps. A reader should be able to compare actual methods, inspect case-level evidence, move through a finite saved reveal, and export a packing manifest. Short claims, measured coverage/cost plots and a source-linked matrix should carry the explanation; methodological details can sit in disclosures. The final interface will be designed from the validated outcomes.
 
 Status: paper reading and selected-source intake complete. Input acquisition and prospective protocol remain in progress. No experiment score, website or publication is claimed.
+
+## Pre-evaluation input checkpoint
+
+Both selected files are acquired with ZIP CRC and SHA verification. Actual complete cohorts are 990 development and 983 test queries, each with 200 contexts; the study uses the first100. All990development question IDs/texts match the separate RVR ground-truth file; test has no overlap. Schema-only failures and deterministic annotation handling are documented in DATA_ADAPTATION.md. Nine meaningful fixtures, including the actual private native selector at every budget, pass in the pinned virtual environment. No natural context-selection or coverage outcome has been scored. The prospective protocol and implementation are ready for sealing.

@@ -1,0 +1,28 @@
+[
+  {
+    "split": "dev",
+    "queries": 990,
+    "minimum_contexts": 200,
+    "maximum_contexts": 200,
+    "alias_mapping_routes": {
+      "exact": 12137,
+      "unique_normalized": 139,
+      "canonical_only": 541
+    },
+    "empty_groups_removed": 5,
+    "outcomes_scored": false
+  },
+  {
+    "split": "test",
+    "queries": 983,
+    "minimum_contexts": 200,
+    "maximum_contexts": 200,
+    "alias_mapping_routes": {
+      "exact": 11319,
+      "unique_normalized": 139,
+      "canonical_only": 829
+    },
+    "empty_groups_removed": 6,
+    "outcomes_scored": false
+  }
+]

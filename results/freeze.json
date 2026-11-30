@@ -1,0 +1,32 @@
+{
+  "recorded": "2026-11-30T09:16:15.532444+00:00",
+  "natural_outcomes_scored": false,
+  "authored_fixtures_passed": 9,
+  "cohort": {
+    "dev": 990,
+    "test": 983
+  },
+  "comparisons_planned": 55244,
+  "files": {
+    ".gitignore": "13a36373a00ce4c8adeb45949d557d813ce4464ca681f48e6e987763a914dbad",
+    "FEASIBILITY.md": "80428f59a45852821491997e230809bdfd319a72adf944c2eb0f7cdeba689f96",
+    "PROTOCOL.md": "ce0732a7e01278db0dcd85165259424ff276707efecbf875fb36e7afab8cbef2",
+    "DATA_ADAPTATION.md": "350136ff9645882f314d0db7990be743c58333ad6755588a8499fc104076ba1e",
+    "matching.py": "864fb047bc50d78ef45fcc4e401e97827f8c233699933966a0c401f42cf130cb",
+    "packing.py": "737c45ad84b941c368b3d40a7ba0afe4f763aed9491aa6344db0cceec045075e",
+    "inputs.py": "aec6782f83bacf3c1bd54e53066018eb18fb20444163c3cf88d6a2e7d6e7fd7d",
+    "study.py": "fc3c1d0ebf748945a94e291fe15de955d52ab3b4637eeca0c0d1c22cae0a777a",
+    "native_check.py": "555648b875ac9bb540dc451ba21adb83d119e57f3d96f10326e2aa739c8227df",
+    "validate.py": "0723d1bf1d341e435aedd6042b95ea169fa82269acb9cd28e6fe4645ad673bae",
+    "requirements.lock.txt": "0f2593d16bb0f9e2fc3efc0bccbc9d7871f98e89db125861d50b6794e3600a76",
+    "data/input-manifest.json": "153e231baaf044e380707fb20fe45c46924128f120af034403a867d68038e7f5",
+    "data/native-source.json": "d4da26b783ddc56906c16cebf61527de35aa06bb9a14c926def500ad08bca9ef",
+    "data/preflight.json": "a02d3ea4c4e2e7f29aa47ef249f573d41554697961d3d6c1b1bac4d22244797b",
+    "scripts/fetch_inputs.py": "5563927582b982fa6044a70c59602a4c9ebad267dd19c44b2f1f56ff87e9a561",
+    "scripts/remote_zip.py": "805ad1396f5bcada26bc2c462bdf02ce2d12a89bf48df6f99594cdcccde37a89",
+    "tests/test_packing.py": "930d2465261af2f20176de7c2466f7c1b2446505a6d15f5b9e83312f7d8d218f",
+    "tests/test_native.py": "fdf586c05a45356896af948ab7de8f7e0b86a193fa3f32262b58fcb30497cdbc"
+  },
+  "primary": "testM3deduplicated-native macro recall gain>=.02 and fullcoverage noninferior; all controls/budgets retained",
+  "scope": "Actual released BM25 pools, contextpacking only; no downstream RVR retrieval or LLM verifier evaluation"
+}
