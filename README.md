@@ -51,4 +51,4 @@ Automatic alias matches are proxies for support, not semantic evidence judgments
 
 Chivo and Newsreader are self-hosted under the SIL Open Font License; license and source files accompany them. Interface review uses the local UI guidance and Damir Sokolovsky's [Unslop](https://heydamir.design/unslop), CC BY 4.0, pinned at `620163eedb3529d9cd23a3994ed8d287d06f760d`. The editing utility is reused from this portfolio's Circuit Repair Desk.
 
-Browser and publication QA is in progress. No spoken screen-reader or user study is claimed.
+The first published release passed cloud reconstruction of the retained study, all 13 tests and the browser projection checks. Native interaction, responsive and automated accessibility evidence is described in QUALITY.md. The first official PageSpeed report scored 100 mobile / 97 desktop performance; its desktop layout-shift finding led to a reserved, initially rendered opening bundle. That first report remains tied to its measured revision. No spoken screen-reader or user study is claimed.
