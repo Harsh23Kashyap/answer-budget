@@ -4,6 +4,8 @@ from html.parser import HTMLParser
 import argparse, hashlib, json, re
 
 REPLACEMENTS = {
+    'A repeated passage can spend two document slots while adding no new answer. What happens when we keep going instead?': 'If the same passage appears twice, it takes up another slot without adding an answer. I tested whether skipping duplicates makes room for more answers.',
+    'Loading checked evidence': 'Loading saved comparisons',
     'What it set out to do.': 'Research question.',
     'Method in plain terms.': 'Method.',
     'What this application can establish': 'What the results show',
@@ -114,6 +116,8 @@ def main():
     changes=[]
     for path in sorted(root.rglob('*.html')):
         old=path.read_text();new=CopyEditor(old).edited()
+        if path == root/'index.html':
+            new=new.replace('A working selection &amp; export desk', 'Compare bundles and export a selection')
         if new!=old:
             changes.append({'path':str(path.relative_to(root)),'before':digest(path),'after':hashlib.sha256(new.encode()).hexdigest()})
             path.write_text(new)
