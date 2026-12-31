@@ -1,5 +1,7 @@
 # Answer Budget
 
+[Study website](https://harsh23kashyap.github.io/answer-budget/)
+
 A document-budget inspector and reproducible context-packing study inspired by [RVR](https://arxiv.org/abs/2602.18425).
 
 At three passage slots, continuing past duplicate IDs improves held-out answer-group recall by **1.55 percentage points** over the original answer-first bundle (95% paired bootstrap interval 1.24–1.89). It **misses the registered 2-point target**, and trails a stronger coverage oracle by 5.13 points. This is an annotation-assisted context-packing diagnostic, not a reproduction of RVR's trained retrieval pipeline or a new annotation-free retrieval algorithm.

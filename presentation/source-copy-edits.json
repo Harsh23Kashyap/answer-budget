@@ -1,5 +1,12 @@
 {
   "baseline": "dc7298dc3d8dbae2d6983d0c43010076ef0bca3b",
   "workflow": ".github/workflows/pages.yml",
-  "files": {}
+  "files": {
+    "README.md": {
+      "before": "2e14b5e8b197f5fc9d8696e081121275ea2b533471a67e44e2712b763bb3e88b",
+      "after": "51ab3f1af4cf27e05fd22f861a3d3d940ec6d6d352fd0c47a6d69b058f4ce443",
+      "website_navigation": "[Study website](https://harsh23kashyap.github.io/answer-budget/)",
+      "before_navigation": "2e14b5e8b197f5fc9d8696e081121275ea2b533471a67e44e2712b763bb3e88b"
+    }
+  }
 }
